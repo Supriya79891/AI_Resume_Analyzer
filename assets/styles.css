@@ -1,0 +1,88 @@
+/* Background animation */
+
+body{
+background: linear-gradient(270deg,#000000,#2b0033,#000000);
+background-size: 600% 600%;
+animation: gradientMove 10s ease infinite;
+color:white;
+font-family: "Segoe UI", sans-serif;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+
+/* Title */
+
+h1{
+color:#ff2e88;
+text-align:center;
+font-size:60px;
+text-shadow:0 0 20px #ff2e88;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #ff2e88;
+}
+to{
+text-shadow:0 0 30px #ff2e88;
+}
+}
+
+
+/* Cards */
+
+.card{
+background:#140014;
+padding:20px;
+border-radius:15px;
+border:1px solid #ff2e88;
+margin:12px;
+transition:0.3s;
+box-shadow:0 0 10px rgba(255,46,136,0.2);
+}
+
+/* Card Hover Effect */
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #ff2e88;
+}
+
+
+/* Buttons */
+
+button{
+background:#ff2e88;
+color:white;
+border:none;
+border-radius:8px;
+padding:10px 20px;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff4da6;
+box-shadow:0 0 15px #ff2e88;
+}
+
+
+/* File uploader */
+
+input[type="file"]{
+border:2px dashed #ff2e88;
+padding:10px;
+border-radius:10px;
+}
+
+
+/* Progress bar */
+
+.stProgress > div > div > div > div{
+background-color:#ff2e88;
+}

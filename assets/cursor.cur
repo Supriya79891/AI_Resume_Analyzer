@@ -1,0 +1,79 @@
+import streamlit as st
+import json
+from streamlit_lottie import st_lottie
+
+from resume_parser import extract_text
+from skill_extractor import extract_skills
+from job_matcher import match_jobs
+from interview_generator import generate_questions
+from utils.score_calculator import calculate_score
+
+st.set_page_config(page_title="CareerAI",layout="wide")
+
+st.markdown("""
+<style>
+.stApp{
+background:linear-gradient(135deg,#000000,#1a001a);
+color:white;
+}
+
+h1{
+color:#ff2e88;
+text-align:center;
+font-size:60px;
+}
+
+.card{
+background:#1a001a;
+padding:20px;
+border-radius:15px;
+border-left:5px solid #ff2e88;
+margin:10px;
+}
+</style>
+""",unsafe_allow_html=True)
+
+st.title("💗 CareerAI Resume Analyzer")
+
+file = st.file_uploader("Upload Resume (PDF/DOCX)")
+
+if file:
+
+    with st.spinner("Analyzing Resume..."):
+
+        text = extract_text(file)
+
+        skills = extract_skills(text)
+
+        score = calculate_score(skills)
+
+        jobs = match_jobs(skills)
+
+        questions = generate_questions(skills)
+
+    st.subheader("📊 Resume Score")
+
+    st.progress(score)
+
+    st.write(score,"%")
+
+    st.subheader("🧠 Extracted Skills")
+
+    st.write(skills)
+
+    st.subheader("💼 Recommended Jobs")
+
+    for job in jobs:
+
+        st.markdown(f"""
+        <div class="card">
+        <h3>{job[0]}</h3>
+        <p>Match Score: {job[1]}</p>
+        </div>
+        """,unsafe_allow_html=True)
+
+    st.subheader("🤖 Interview Questions")
+
+    for q in questions:
+
+        st.write("•",q)
